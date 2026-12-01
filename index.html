@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,448 +7,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #415389;
-      --primary-dark: #2f3e69;
-      --primary-light: #5267a6;
-      --bg-light: #f7f7f6;
-      --surface: #ffffff;
-      --surface-accent: #d5d4ce;
-      --text-main: #111111;
-      --text-muted: #555555;
-      --border: #c8c7c0;
-      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-      --radius: 8px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header & Navigation */
-    header {
-      background: var(--surface);
-      border-bottom: 2px solid var(--surface-accent);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 70px;
-      padding: 10px 0;
-      gap: 16px;
-    }
-
-    .brand {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.2px;
-      transition: color 0.2s ease;
-    }
-
-    .brand:hover {
-      color: var(--primary-dark);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: var(--radius);
-      border: 1.5px solid transparent;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .nav-link:hover {
-      color: var(--primary);
-      border-color: var(--border);
-      background-color: rgba(65, 83, 137, 0.04);
-    }
-
-    .nav-link.active {
-      color: var(--primary);
-      border-color: var(--primary);
-      background-color: rgba(65, 83, 137, 0.06);
-    }
-
-    .nav-cta {
-      background: var(--primary);
-      color: #ffffff !important;
-      padding: 6px 14px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-      margin-left: 6px;
-    }
-
-    .nav-cta:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 44px 0 36px;
-      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-light) 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      gap: 36px;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: #e9ecf4;
-      padding: 4px 12px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      letter-spacing: 0.3px;
-    }
-
-    .hero-title {
-      font-size: 2.1rem;
-      line-height: 1.25;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 16px;
-    }
-
-    .hero-title span {
-      color: var(--primary);
-    }
-
-    .hero-subtitle {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: var(--radius);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-accent);
-    }
-
-    .hero-image-wrapper {
-      position: relative;
-    }
-
-    .hero-image-wrapper::before {
-      content: '';
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      width: 100%;
-      height: 100%;
-      border: 2px solid var(--surface-accent);
-      border-radius: var(--radius);
-      z-index: 1;
-    }
-
-    .portrait-photo {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 380px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(65, 83, 137, 0.08);
-      display: block;
-      background-color: var(--surface);
-    }
-
-    /* Praktikums-Kasten über die volle Breite */
-    .search-box {
-      width: 100%;
-      background: var(--surface);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 24px 28px;
-      box-shadow: 0 4px 12px rgba(65, 83, 137, 0.06);
-    }
-
-    .search-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--surface-accent);
-      padding-bottom: 12px;
-    }
-
-    .search-box-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .search-box-status {
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: var(--primary);
-      color: #ffffff;
-      padding: 4px 12px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .search-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px 24px;
-    }
-
-    .search-item {
-      font-size: 0.9rem;
-    }
-
-    .search-item strong {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 3px;
-    }
-
-    .search-item span {
-      color: var(--text-main);
-      font-weight: 600;
-      line-height: 1.4;
-      display: inline-block;
-    }
-
-    /* Profil-Bereich */
-    .pitch-section {
-      padding: 40px 0 20px;
-    }
-
-    .pitch-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      padding: 28px 30px;
-      border-radius: var(--radius);
-      line-height: 1.7;
-    }
-
-    .pitch-card h2 {
-      font-size: 1.25rem;
-      color: var(--text-main);
-      margin-bottom: 14px;
-    }
-
-    .pitch-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-    }
-
-    .pitch-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .pitch-card strong {
-      color: var(--text-main);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--surface);
-      border-top: 2px solid var(--surface-accent);
-      padding: 28px 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 40px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 16px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-
-    @media (max-width: 860px) {
-      .hero-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .hero-image-wrapper {
-        max-width: 340px;
-        margin: 0 auto;
-      }
-
-      .portrait-photo {
-        height: 340px;
-      }
-
-      .hero-title {
-        font-size: 1.85rem;
-      }
-
-      .search-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 580px) {
-      .nav-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .nav-right {
-        width: 100%;
-        justify-content: flex-start;
-      }
-
-      .hero-title {
-        font-size: 1.55rem;
-      }
-
-      .btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .search-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
     <div class="container nav-bar">
       <a href="index.html" class="brand" aria-label="Zur Startseite von David Bauchmüller">
         David Bauchmüller
       </a>
-      <nav class="nav-right" aria-label="Hauptnavigation">
+
+      <nav class="nav-right" id="navMenu" aria-label="Hauptnavigation">
         <a href="index.html" class="nav-link active" aria-current="page">Startseite</a>
         <a href="lebenslauf.html" class="nav-link">Lebenslauf</a>
         <a href="skills.html" class="nav-link">Hardskills & Softskills</a>
         <a href="impressum.html" class="nav-link">Impressum</a>
         <a href="mailto:david.bauchmueller@gmail.com" class="nav-link nav-cta">✉ E-Mail senden</a>
       </nav>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Design wechseln" title="Design wechseln">☀</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- HERO SECTION -->
     <section class="hero">
-      
       <div class="hero-layout">
         <div>
           <span class="hero-badge">Umschulung BFW Köln (2025 – 2028)</span>
           <h1 class="hero-title">Begeisterung für Code trifft auf <span>fundierte Berufserfahrung</span>.</h1>
           <p class="hero-subtitle">
-            Ab März 2027 suche ich ein Praktikum im Bereich Anwendungsentwicklung im Raum Köln, Bonn oder Kreis Euskirchen. Mein Ziel ist ein Entwicklungsteam, in dem ich fundierte Kenntnisse im Software- und System Engineering produktiv einbringen, reale Projekte begleiten und mich fachlich gezielt weiterentwickeln kann. Neben solider technischer Basisarbeit bringe ich über 20 Jahre Praxiserfahrung in Prozessorganisation, strukturiertem Arbeiten und verlässlicher Teamarbeit mit.
+            Ab März 2027 suche ich ein Praktikum im Bereich Anwendungsentwicklung im Raum Köln, Bonn oder Kreis Euskirchen. 
+            Mein Ziel ist ein Entwicklungsteam, in dem ich fundierte Kenntnisse im Software- und System Engineering 
+            produktiv einbringen, reale Projekte begleiten und mich fachlich gezielt weiterentwickeln kann. Neben 
+            solider technischer Basisarbeit bringe ich über 20 Jahre Praxiserfahrung in Prozessorganisation, 
+            strukturiertem Arbeiten und verlässlicher Teamarbeit mit.
           </p>
           <div class="btn-group">
             <a href="lebenslauf.html" class="btn btn-primary">Lebenslauf ansehen</a>
@@ -461,7 +61,6 @@
         </div>
       </div>
 
-      <!-- PRAKTIKUMS-ECKDATEN -->
       <div class="search-box">
         <div class="search-box-header">
           <div class="search-box-title">Eckdaten zur betrieblichen Praxisphase</div>
@@ -494,10 +93,8 @@
           </div>
         </div>
       </div>
-
     </section>
 
-    <!-- PROFIL AUS DEM ANSCHREIBEN -->
     <section class="pitch-section">
       <div class="pitch-card">
         <h2>Profil & beruflicher Antrieb</h2>
@@ -522,11 +119,12 @@
           und eine selbstständige Arbeitsweise sind dabei für mich das Fundament jeder Zusammenarbeit.
         </p>
       </div>
+
+      <div id="ascii-xmas-tree"></div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container footer-content">
       <div>
@@ -538,5 +136,7 @@
     </div>
   </footer>
 
+  <script src="app.js"></script>
+  <script src="xmas.js"></script>
 </body>
 </html>
